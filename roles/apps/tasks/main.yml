@@ -1,0 +1,5 @@
+- name: Install optional applications
+  community.general.homebrew_cask:
+    name: "{{ item }}"
+    state: present
+  loop: "{{ mac_casks if ansible_facts['system'] == 'Darwin' else ubuntu_casks }}"

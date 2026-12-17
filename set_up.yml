@@ -1,0 +1,16 @@
+- name: Prepare local workstation
+  hosts: localhost
+  connection: local
+  pre_tasks:
+    - name: Check supported host
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['system'] == 'Darwin' or ansible_facts['distribution'] == 'Ubuntu'
+      tags: always
+  roles:
+    - role: homebrew
+      tags: tools
+    - role: apps
+      tags: [never, apps]
+    - role: vim
+      tags: [never, vim]

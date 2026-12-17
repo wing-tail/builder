@@ -1,0 +1,21 @@
+- name: Create color directory
+  ansible.builtin.file:
+    path: ~/.vim/colors
+    state: directory
+
+- name: Install Antares
+  ansible.builtin.get_url:
+    url: https://raw.githubusercontent.com/Haron-Prime/Antares/HEAD/colors/antares.vim
+    dest: ~/.vim/colors/antares.vim
+
+- name: Point Vim at the shared settings
+  ansible.builtin.file:
+    src: "{{ role_path }}/files/setting"
+    dest: ~/.vim/setting
+    state: link
+
+- name: Load shared settings and retain a backup on change
+  ansible.builtin.copy:
+    content: "runtime! setting/vimrc\n"
+    dest: ~/.vimrc
+    backup: true

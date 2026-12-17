@@ -1,0 +1,64 @@
+# builder
+
+builder_for_mac と builder_for_ubuntu を統合した、ローカル開発端末用の Ansible 設定です。
+macOS と Ubuntu（WSL2 を含む）を自動判別します。標準実行は Homebrew の CLI を揃えます。
+アプリと Vim の設定は個別に選べます。
+
+## 初回準備
+
+Ubuntu では先に Homebrew の前提パッケージを入れます。
+
+```sh
+sudo apt-get update
+sudo apt-get install -y build-essential procps curl file git
+```
+
+両 OS 共通で、Homebrew が未導入なら [公式手順](https://brew.sh/) で導入し、
+インストール後に表示される brew shellenv の設定をシェルに反映します。
+既存環境ではそのまま次へ進めます。
+
+```sh
+brew install git ansible
+git clone https://github.com/wing-tail/builder.git
+cd builder
+ansible-galaxy collection install -r requirements.yml
+ansible-playbook -i inventory/hosts.yml set_up.yml --list-tasks
+ansible-playbook -i inventory/hosts.yml set_up.yml
+```
+
+## ツールとアプリ
+
+[パッケージ一覧](inventory/group_vars/all.yml) で共通設定と OS 別の追加分を管理します。
+既存のパッケージの削除や一括更新は行いません。
+
+| 対象 | 内容 |
+|---|---|
+| 共通 | Git、gh、Vim、Deno、Docker CLI、Compose、AWS CLI、Go、Rust、uv、fnm、jq など |
+| Mac | Colima、Lima guest agents、zsh-completions |
+| Ubuntu | HashiCorp tap と Terraform |
+| Mac の apps | cmux、Chrome、VS Code、Claude Code、Codex、Tailscale など |
+| Ubuntu の apps | Claude Code |
+
+```sh
+ansible-playbook -i inventory/hosts.yml set_up.yml --tags apps
+ansible-playbook -i inventory/hosts.yml set_up.yml --tags vim
+```
+
+Cask で管理者認証が必要な場合は対象を brew install --cask で個別に導入します。
+旧 Mac 版のパスワードを一時ファイルに書く処理は廃止しました。
+
+## Vim の移行
+
+標準ツール導入後に vim タグを実行します。Antares を取得し、~/.vim/setting を
+このリポジトリへリンクします。旧リンクは切り替わります。実ディレクトリの場合は先に退避してください。
+~/.vimrc は変更時にバックアップします。リポジトリ移動後は再適用してください。
+
+dpp、ddc、ddu、denops を共通化しました。補完は Mac 版を基に、履歴は環境変数 HISTFILE を優先し、
+未設定時はシェル別に選びます。クリップボード連携は対応する Vim で有効になります。
+
+## 端末ごとの設定
+
+- Mac で新しく Docker を使う場合は colima start を実行します。既存のプロファイルを使う場合は colima start --profile x64 などで起動し、docker context ls で確認します。
+- Ubuntu では Docker CLI の接続先として別途 Docker Engine または WSL 連携済みの Docker Desktop を用意してください。
+- WSL のキャッシュを別ドライブに置く場合は、書き込み可能なディレクトリを HOMEBREW_CACHE に指定します。
+- fnm の自動切替を使う場合は zsh なら `eval "$(fnm env --use-on-cd --shell zsh)"` を ~/.zshrc に追加します。bash はシェル名を bash に変えて ~/.bashrc に追加します。
