@@ -1,0 +1,3 @@
+- import_playbook: workstation.yml
+  vars:
+    workstation_target: ubuntu

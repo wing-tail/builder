@@ -1,0 +1,22 @@
+- name: Prepare local workstation
+  hosts: localhost
+  connection: local
+  vars_files:
+    - vars/common.yml
+    - "vars/{{ workstation_target }}.yml"
+  pre_tasks:
+    - name: Reject a mismatched playbook before changing the host
+      ansible.builtin.assert:
+        that:
+          - >-
+            (workstation_target == 'mac' and ansible_facts['system'] == 'Darwin') or
+            (workstation_target == 'ubuntu' and ansible_facts['distribution'] == 'Ubuntu')
+        fail_msg: "Selected {{ workstation_target }}.yml on {{ ansible_facts['distribution'] }}. Check the playbook name."
+      tags: always
+  roles:
+    - role: homebrew
+      tags: tools
+    - role: apps
+      tags: [never, apps]
+    - role: vim
+      tags: [never, vim]

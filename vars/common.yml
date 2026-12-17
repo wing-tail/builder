@@ -1,0 +1,20 @@
+brew_common:
+  - docker
+  - docker-compose
+  - ansible
+  - deno
+  - git
+  - gh
+  - pre-commit
+  - ripgrep
+  - tig
+  - tree
+  - vim
+  - wget
+  - jq
+  - awscli
+  - go
+  - rustup
+  - fnm
+  - uv
+casks_common: []

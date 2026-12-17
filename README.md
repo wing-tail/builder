@@ -1,7 +1,7 @@
 # builder
 
 builder_for_mac と builder_for_ubuntu を統合した、ローカル開発端末用の Ansible 設定です。
-macOS と Ubuntu（WSL2 を含む）を自動判別します。標準実行は Homebrew の CLI を揃えます。
+macOS と Ubuntu（WSL2 を含む）のどちらを構築するか、コマンドで指定します。標準実行は Homebrew の CLI を揃えます。
 アプリと Vim の設定は個別に選べます。
 
 ## 初回準備
@@ -22,13 +22,33 @@ brew install git ansible
 git clone https://github.com/wing-tail/builder.git
 cd builder
 ansible-galaxy collection install -r requirements.yml
-ansible-playbook -i inventory/hosts.yml set_up.yml --list-tasks
-ansible-playbook -i inventory/hosts.yml set_up.yml
 ```
+
+## OS を指定して実行
+
+リポジトリ直下で使用する OS のコマンドを **1つだけ** 実行します。
+ansible.cfg が inventory/hosts.yml を読み込みます。実機と指定が異なる場合は変更前に停止します。
+workstation.yml は両 OS が共有する内部処理です。
+
+### macOS
+
+```sh
+ansible-playbook mac.yml
+```
+
+### Ubuntu / WSL2
+
+```sh
+ansible-playbook ubuntu.yml
+```
+
+実行するタスクの一覧だけを確認する場合は、末尾に `--list-tasks` を付けます。
 
 ## ツールとアプリ
 
-[パッケージ一覧](inventory/group_vars/all.yml) で共通設定と OS 別の追加分を管理します。
+- [共通設定](vars/common.yml) に両 OS で使う brew_common と casks_common を定義します。
+- [Mac 設定](vars/mac.yml) と [Ubuntu 設定](vars/ubuntu.yml) に各 OS の brew_taps、brew_packages、casks を定義します。
+- 選んだ OS のパッケージと Cask を共通リストに追加して適用します。
 既存のパッケージの削除や一括更新は行いません。
 
 | 対象 | 内容 |
@@ -40,8 +60,13 @@ ansible-playbook -i inventory/hosts.yml set_up.yml
 | Ubuntu の apps | Claude Code |
 
 ```sh
-ansible-playbook -i inventory/hosts.yml set_up.yml --tags apps
-ansible-playbook -i inventory/hosts.yml set_up.yml --tags vim
+# macOS
+ansible-playbook mac.yml --tags apps
+ansible-playbook mac.yml --tags vim
+
+# Ubuntu / WSL2
+ansible-playbook ubuntu.yml --tags apps
+ansible-playbook ubuntu.yml --tags vim
 ```
 
 Cask で管理者認証が必要な場合は対象を brew install --cask で個別に導入します。

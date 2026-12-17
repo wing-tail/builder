@@ -1,0 +1,16 @@
+brew_taps: []
+brew_packages:
+  - colima
+  - zsh-completions
+  - lima-additional-guestagents
+casks:
+  - cmux
+  - google-chrome
+  - google-japanese-ime
+  - drawio
+  - texturepacker
+  - visual-studio-code
+  - claude-code@latest
+  - codex
+  - tailscale-app
+  - nvidia-sync
