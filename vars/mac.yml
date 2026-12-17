@@ -1,5 +1,7 @@
 brew_taps: []
 brew_packages:
+  - docker
+  - docker-compose
   - colima
   - zsh-completions
   - lima-additional-guestagents

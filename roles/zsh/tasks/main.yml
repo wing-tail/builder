@@ -1,0 +1,23 @@
+- name: Ensure the Colima mount directory exists
+  ansible.builtin.file:
+    path: "{{ ansible_facts['user_dir'] }}/workspace/colima"
+    state: directory
+
+- name: Manage interactive zsh settings
+  ansible.builtin.blockinfile:
+    path: "{{ ansible_facts['user_dir'] }}/.zshrc"
+    create: true
+    marker: "# {mark} builder zsh"
+    validate: /bin/zsh -fn %s
+    block: |
+      export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
+
+      if command -v fnm >/dev/null 2>&1; then
+        eval "$(fnm env --use-on-cd --shell zsh)"
+      fi
+
+      if command -v colima >/dev/null 2>&1; then
+        colima start --vm-type vz --profile x64 --arch aarch64 --cpu 8 --memory 16 --disk 256 --mount-type virtiofs --mount "~/workspace/colima:w" --dns 8.8.8.8
+      fi
+
+      alias ssh="TERM=xterm ssh"

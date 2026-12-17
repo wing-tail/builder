@@ -1,0 +1,67 @@
+- name: Install Docker repository prerequisites
+  ansible.builtin.apt:
+    name: ca-certificates
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create the APT keyring directory
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: '0755'
+  register: docker_keyring_dir
+
+- name: Download the Docker signing key
+  ansible.builtin.get_url:
+    url: https://download.docker.com/linux/ubuntu/gpg
+    dest: /etc/apt/keyrings/docker.asc
+    mode: '0644'
+  when: not ansible_check_mode or not docker_keyring_dir.changed
+
+- name: Read the Debian package architecture
+  ansible.builtin.command: dpkg --print-architecture
+  register: docker_arch
+  changed_when: false
+  check_mode: false
+
+- name: Configure the official Docker repository
+  ansible.builtin.copy:
+    dest: /etc/apt/sources.list.d/docker.sources
+    mode: '0644'
+    content: |
+      Types: deb
+      URIs: https://download.docker.com/linux/ubuntu
+      Suites: {{ ansible_facts['distribution_release'] }}
+      Components: stable
+      Architectures: {{ docker_arch.stdout }}
+      Signed-By: /etc/apt/keyrings/docker.asc
+  register: docker_repo
+
+- name: Install Docker Engine and CLI plugins
+  ansible.builtin.apt:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-buildx-plugin
+      - docker-compose-plugin
+    state: present
+    update_cache: true
+    cache_valid_time: "{{ 0 if docker_repo.changed else 3600 }}"
+    fail_on_autoremove: true
+    force_apt_get: true
+  register: docker_packages
+  when: not ansible_check_mode or not docker_repo.changed
+
+- name: Enable and start Docker Engine
+  ansible.builtin.systemd_service:
+    name: docker.service
+    enabled: true
+    state: started
+  when: not ansible_check_mode or not (docker_repo.changed or docker_packages.changed)
+
+- name: Verify the local Docker daemon
+  ansible.builtin.command: /usr/bin/docker --host unix:///var/run/docker.sock info
+  changed_when: false
+  when: not ansible_check_mode

@@ -20,7 +20,13 @@
   roles:
     - role: homebrew
       tags: tools
+    - role: docker
+      when: workstation_target == 'ubuntu'
+      tags: [tools, docker]
     - role: apps
       tags: apps
     - role: vim
       tags: vim
+    - role: zsh
+      when: workstation_target == 'mac'
+      tags: zsh

@@ -1,0 +1,32 @@
+- name: Check that systemd can manage Docker
+  ansible.builtin.assert:
+    that: ansible_facts['service_mgr'] == 'systemd'
+    fail_msg: Enable systemd before installing Docker.
+
+- name: Check whether sudo already works without prompting
+  ansible.builtin.command: sudo -n true
+  register: docker_sudo
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Prompt once for the Ubuntu sudo password
+  ansible.builtin.pause:
+    prompt: "Ubuntu sudo password for Docker Engine"
+    echo: false
+  register: docker_auth
+  no_log: true
+  when: docker_sudo.rc != 0
+
+- name: Stop if the password prompt was empty or unavailable
+  ansible.builtin.fail:
+    msg: Run Docker setup in an interactive terminal and enter the sudo password.
+  when:
+    - docker_sudo.rc != 0
+    - (docker_auth.user_input | default('') | length) == 0
+
+- name: Configure Docker Engine as root
+  ansible.builtin.import_tasks: install.yml
+  become: true
+  vars:
+    ansible_become_password: "{{ docker_auth.user_input | default('') }}"

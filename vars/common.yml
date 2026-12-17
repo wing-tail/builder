@@ -1,6 +1,4 @@
 brew_common:
-  - docker
-  - docker-compose
   - ansible
   - deno
   - git

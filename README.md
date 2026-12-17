@@ -1,8 +1,7 @@
 # builder
 
-builder_for_mac と builder_for_ubuntu を統合した、ローカル開発端末用の Ansible 設定です。
-macOS と Ubuntu（WSL2 を含む）のどちらを構築するか、コマンドで指定します。
-タグなしで tools、apps、vim を順に実行します。個別実行には --tags を使います。
+ローカル開発端末用の Ansible 設定です。macOS と Ubuntu（WSL2 を含む）のどちらを構築するか、コマンドで指定します。
+いくつかのブロックに分かれており、通常は全ブロックを一括実行します。個別実行には --tags を使います。
 
 ## 初回準備
 
@@ -27,10 +26,11 @@ ansible-galaxy collection install -r requirements.yml
 ## OS を指定して実行
 
 リポジトリ直下で使用する OS のコマンドを **1つだけ** 実行します。
-ansible.cfg が inventory/hosts.yml を読み込みます。実機と指定が異なる場合は変更前に停止します。
+`ansible.cfg` が [inventory/hosts.yml](inventory/hosts.yml) を読み込みます。
+ローカルタスクには Ansible 本体と同じ Python を使います。実機と指定した OS が異なる場合は変更前に停止します。
 workstation.yml は両 OS が共有する内部処理です。
 
-**初回実行前に**、既存の `~/.vimrc` はバックアップなしで上書きされるため、必要なら退避してください。Ubuntu で旧 Cask の `claude-code` を使っている場合は、下記の切り替え手順を先に確認してください。
+**初回実行前に**、既存の `~/.vimrc` はバックアップなしで上書きされるため、必要なら退避してください。
 
 ### macOS
 
@@ -58,58 +58,34 @@ ansible-playbook ubuntu.yml
 
 | 対象 | 内容 |
 |---|---|
-| 共通 | Git、gh、Vim、Deno、Docker CLI、Compose、AWS CLI、Go、Rust、uv、fnm、jq など |
-| Mac | Colima、Lima guest agents、zsh-completions |
-| Ubuntu | HashiCorp tap と Terraform |
+| 共通 | Git、gh、Vim、Deno、AWS CLI、Go、Rust、uv、fnm、jq など |
+| Mac | Docker CLI、Compose、Colima、Lima guest agents、zsh-completions |
+| Ubuntu | HashiCorp tap、Terraform、Docker Engine、Docker CLI、Compose、Buildx |
 | 共通の apps | `claude-code@latest`、`codex` |
 | Mac の apps | cmux、Chrome、VS Code、Tailscale など |
-
-両 OS で Cask 名は `claude-code@latest` に統一しています。
-Ubuntu で `brew list --cask` に `claude-code` がある場合は、初回のみ以下の順に切り替えます。
-既存 Cask の削除は自動化していません。
-
-```sh
-brew uninstall --cask claude-code
-ansible-playbook ubuntu.yml --tags apps
-```
-
-スマホからの操作には [Claude Code Remote Control](https://code.claude.com/docs/en/remote-control) や [Codex on mobile](https://developers.openai.com/codex/remote) を利用できます。
-[非公開ネットワーク用の tailscale-app](https://formulae.brew.sh/cask/tailscale-app) は macOS 専用です。WSL2 では [Windows 向けの手順](https://tailscale.com/docs/install/windows/wsl2) を参照してください。
 
 ```sh
 # macOS 個別
 ansible-playbook mac.yml --tags tools
 ansible-playbook mac.yml --tags apps
 ansible-playbook mac.yml --tags vim
+ansible-playbook mac.yml --tags zsh
 
 # Ubuntu / WSL2 個別
 ansible-playbook ubuntu.yml --tags tools
+ansible-playbook ubuntu.yml --tags docker
 ansible-playbook ubuntu.yml --tags apps
 ansible-playbook ubuntu.yml --tags vim
 ```
 
-### Mac の管理者認証
+### 管理者認証
 
-タグなし、`--tags all`、または apps を含むタグ指定で実行すると、apps の開始時に
-現在のユーザーの sudo パスワードを1回、非表示で入力します。対話端末から実行してください。
-対象がすべて導入済みでも入力を求めます。空入力の場合は Cask の処理前に停止します。
-tools 単独、vim 単独、Ubuntu、`--check` ではこの入力はありません。
-`-K` は不要です。パスワードは Ansible のログに出さず、Homebrew Cask モジュールに渡します。
+管理者権限が必要なブロックを処理する場合は、現在のユーザーの sudo パスワードの入力が求められます。
+対話端末から実行してください。対象がすべて導入済みでも入力を求めます。空入力の場合は処理前に停止します。
+`-K` は不要です。パスワードは Ansible のログへ出さずにモジュールへ渡します。
 モジュールは実行時に権限 0700 の一時スクリプトを作成し、処理終了時に削除します。
 個別アプリの GUI 承認やシステム設定の許可は別途必要になる場合があります。
 
-## Vim の移行
-
-vim 単独で実行する場合は先に tools を導入してください。Antares を取得し、~/.vim/setting を
-このリポジトリへリンクします。旧リンクは切り替わります。実ディレクトリの場合は先に退避してください。
-vim の処理では `~/.vimrc` をバックアップなしで上書きします。リポジトリ移動後は再適用してください。
-
-dpp、ddc、ddu、denops を共通化しました。補完は Mac 版を基に、履歴は環境変数 HISTFILE を優先し、
-未設定時はシェル別に選びます。クリップボード連携は対応する Vim で有効になります。
-
 ## 端末ごとの設定
 
-- Mac で新しく Docker を使う場合は colima start を実行します。既存のプロファイルを使う場合は colima start --profile x64 などで起動し、docker context ls で確認します。
-- Ubuntu では Docker CLI の接続先として別途 Docker Engine または WSL 連携済みの Docker Desktop を用意してください。
 - WSL のキャッシュを別ドライブに置く場合は、書き込み可能なディレクトリを HOMEBREW_CACHE に指定します。
-- fnm の自動切替を使う場合は zsh なら `eval "$(fnm env --use-on-cd --shell zsh)"` を ~/.zshrc に追加します。bash はシェル名を bash に変えて ~/.bashrc に追加します。
