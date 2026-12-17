@@ -1,8 +1,8 @@
 # builder
 
 builder_for_mac と builder_for_ubuntu を統合した、ローカル開発端末用の Ansible 設定です。
-macOS と Ubuntu（WSL2 を含む）のどちらを構築するか、コマンドで指定します。標準実行は Homebrew の CLI を揃えます。
-アプリと Vim の設定は個別に選べます。
+macOS と Ubuntu（WSL2 を含む）のどちらを構築するか、コマンドで指定します。
+タグなしで tools、apps、vim を順に実行します。個別実行には --tags を使います。
 
 ## 初回準備
 
@@ -29,6 +29,8 @@ ansible-galaxy collection install -r requirements.yml
 リポジトリ直下で使用する OS のコマンドを **1つだけ** 実行します。
 ansible.cfg が inventory/hosts.yml を読み込みます。実機と指定が異なる場合は変更前に停止します。
 workstation.yml は両 OS が共有する内部処理です。
+
+**初回実行前に**、既存の `~/.vimrc` はバックアップなしで上書きされるため、必要なら退避してください。Ubuntu で旧 Cask の `claude-code` を使っている場合は、下記の切り替え手順を先に確認してください。
 
 ### macOS
 
@@ -75,34 +77,32 @@ ansible-playbook ubuntu.yml --tags apps
 [非公開ネットワーク用の tailscale-app](https://formulae.brew.sh/cask/tailscale-app) は macOS 専用です。WSL2 では [Windows 向けの手順](https://tailscale.com/docs/install/windows/wsl2) を参照してください。
 
 ```sh
-# macOS 全項目
-ansible-playbook mac.yml --tags tools,apps,vim
-
 # macOS 個別
+ansible-playbook mac.yml --tags tools
 ansible-playbook mac.yml --tags apps
 ansible-playbook mac.yml --tags vim
 
-# Ubuntu / WSL2
+# Ubuntu / WSL2 個別
+ansible-playbook ubuntu.yml --tags tools
 ansible-playbook ubuntu.yml --tags apps
 ansible-playbook ubuntu.yml --tags vim
 ```
 
 ### Mac の管理者認証
 
-全項目（`--tags tools,apps,vim`）または `--tags apps` を実行すると、apps の開始時に
+タグなし、`--tags all`、または apps を含むタグ指定で実行すると、apps の開始時に
 現在のユーザーの sudo パスワードを1回、非表示で入力します。対話端末から実行してください。
 対象がすべて導入済みでも入力を求めます。空入力の場合は Cask の処理前に停止します。
-
-タグなしと `--tags all` は tools のみです。vim 単独、Ubuntu、`--check` でもこの入力はありません。
+tools 単独、vim 単独、Ubuntu、`--check` ではこの入力はありません。
 `-K` は不要です。パスワードは Ansible のログに出さず、Homebrew Cask モジュールに渡します。
 モジュールは実行時に権限 0700 の一時スクリプトを作成し、処理終了時に削除します。
 個別アプリの GUI 承認やシステム設定の許可は別途必要になる場合があります。
 
 ## Vim の移行
 
-標準ツール導入後に vim タグを実行します。Antares を取得し、~/.vim/setting を
+vim 単独で実行する場合は先に tools を導入してください。Antares を取得し、~/.vim/setting を
 このリポジトリへリンクします。旧リンクは切り替わります。実ディレクトリの場合は先に退避してください。
-vim タグを実行すると `~/.vimrc` をバックアップなしで上書きします。リポジトリ移動後は再適用してください。
+vim の処理では `~/.vimrc` をバックアップなしで上書きします。リポジトリ移動後は再適用してください。
 
 dpp、ddc、ddu、denops を共通化しました。補完は Mac 版を基に、履歴は環境変数 HISTFILE を優先し、
 未設定時はシェル別に選びます。クリップボード連携は対応する Vim で有効になります。

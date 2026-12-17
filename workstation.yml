@@ -21,6 +21,6 @@
     - role: homebrew
       tags: tools
     - role: apps
-      tags: [never, apps]
+      tags: apps
     - role: vim
-      tags: [never, vim]
+      tags: vim
