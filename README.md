@@ -64,7 +64,10 @@ Ubuntu で旧版の `claude-code` が入っている場合は `brew list --cask`
 [非公開ネットワーク用の tailscale-app](https://formulae.brew.sh/cask/tailscale-app) は macOS 専用です。WSL2 では [Windows 向けの手順](https://tailscale.com/docs/install/windows/wsl2) を参照してください。
 
 ```sh
-# macOS
+# macOS 全項目
+ansible-playbook mac.yml --tags tools,apps,vim
+
+# macOS 個別
 ansible-playbook mac.yml --tags apps
 ansible-playbook mac.yml --tags vim
 
@@ -73,8 +76,16 @@ ansible-playbook ubuntu.yml --tags apps
 ansible-playbook ubuntu.yml --tags vim
 ```
 
-Cask で管理者認証が必要な場合は対象を brew install --cask で個別に導入します。
-旧 Mac 版のパスワードを一時ファイルに書く処理は廃止しました。
+### Mac の管理者認証
+
+全項目（`--tags tools,apps,vim`）または `--tags apps` を実行すると、apps の開始時に
+現在のユーザーの sudo パスワードを1回、非表示で入力します。対話端末から実行してください。
+対象がすべて導入済みでも入力を求めます。空入力の場合は Cask の処理前に停止します。
+
+タグなしと `--tags all` は tools のみです。vim 単独、Ubuntu、`--check` でもこの入力はありません。
+`-K` は不要です。パスワードは Ansible のログに出さず、Homebrew Cask モジュールに渡します。
+モジュールは実行時に権限 0700 の一時スクリプトを作成し、処理終了時に削除します。
+個別アプリの GUI 承認やシステム設定の許可は別途必要になる場合があります。
 
 ## Vim の移行
 
