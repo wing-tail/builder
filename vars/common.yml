@@ -17,4 +17,6 @@ brew_common:
   - rustup
   - fnm
   - uv
-casks_common: []
+casks_common:
+  - claude-code@latest
+  - codex

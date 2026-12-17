@@ -10,7 +10,5 @@ casks:
   - drawio
   - texturepacker
   - visual-studio-code
-  - claude-code@latest
-  - codex
   - tailscale-app
   - nvidia-sync

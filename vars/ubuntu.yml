@@ -1,5 +1,4 @@
 brew_taps: [hashicorp/tap]
 brew_packages:
   - hashicorp/tap/terraform
-casks:
-  - claude-code
+casks: []

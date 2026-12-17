@@ -14,8 +14,8 @@
     dest: ~/.vim/setting
     state: link
 
-- name: Load shared settings and retain a backup on change
+- name: Load shared Vim settings
   ansible.builtin.copy:
     content: "runtime! setting/vimrc\n"
     dest: ~/.vimrc
-    backup: true
+    backup: false

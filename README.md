@@ -56,8 +56,12 @@ ansible-playbook ubuntu.yml
 | 共通 | Git、gh、Vim、Deno、Docker CLI、Compose、AWS CLI、Go、Rust、uv、fnm、jq など |
 | Mac | Colima、Lima guest agents、zsh-completions |
 | Ubuntu | HashiCorp tap と Terraform |
-| Mac の apps | cmux、Chrome、VS Code、Claude Code、Codex、Tailscale など |
-| Ubuntu の apps | Claude Code |
+| 共通の apps | `claude-code@latest`、`codex` |
+| Mac の apps | cmux、Chrome、VS Code、Tailscale など |
+
+Ubuntu で旧版の `claude-code` が入っている場合は `brew list --cask` で確認し、切り替え時に旧 Cask を手動で外してください。
+スマホからの操作には [Claude Code Remote Control](https://code.claude.com/docs/en/remote-control) や [Codex on mobile](https://developers.openai.com/codex/remote) を利用できます。
+[非公開ネットワーク用の tailscale-app](https://formulae.brew.sh/cask/tailscale-app) は macOS 専用です。WSL2 では [Windows 向けの手順](https://tailscale.com/docs/install/windows/wsl2) を参照してください。
 
 ```sh
 # macOS
@@ -76,7 +80,7 @@ Cask で管理者認証が必要な場合は対象を brew install --cask で個
 
 標準ツール導入後に vim タグを実行します。Antares を取得し、~/.vim/setting を
 このリポジトリへリンクします。旧リンクは切り替わります。実ディレクトリの場合は先に退避してください。
-~/.vimrc は変更時にバックアップします。リポジトリ移動後は再適用してください。
+vim タグを実行すると `~/.vimrc` をバックアップなしで上書きします。リポジトリ移動後は再適用してください。
 
 dpp、ddc、ddu、denops を共通化しました。補完は Mac 版を基に、履歴は環境変数 HISTFILE を優先し、
 未設定時はシェル別に選びます。クリップボード連携は対応する Vim で有効になります。
