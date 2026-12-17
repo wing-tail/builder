@@ -3,7 +3,7 @@
     name: "{{ item }}"
   loop: "{{ brew_taps }}"
 
-- name: Install workstation tools
+- name: Install or upgrade workstation tools
   community.general.homebrew:
     name: "{{ brew_common + brew_packages }}"
-    state: present
+    state: latest

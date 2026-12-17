@@ -49,7 +49,10 @@ ansible-playbook ubuntu.yml
 - [共通設定](vars/common.yml) に両 OS で使う brew_common と casks_common を定義します。
 - [Mac 設定](vars/mac.yml) と [Ubuntu 設定](vars/ubuntu.yml) に各 OS の brew_taps、brew_packages、casks を定義します。
 - 選んだ OS のパッケージと Cask を共通リストに追加して適用します。
-既存のパッケージの削除や一括更新は行いません。
+
+`tools` または `apps` の実行時は最初に Homebrew の情報を更新します。
+選択した一覧の Formula と Cask は `state: latest` で未導入ならインストールし、更新対象ならアップグレードします。
+管理外のパッケージを一括更新する処理はありません。
 
 | 対象 | 内容 |
 |---|---|
@@ -59,7 +62,15 @@ ansible-playbook ubuntu.yml
 | 共通の apps | `claude-code@latest`、`codex` |
 | Mac の apps | cmux、Chrome、VS Code、Tailscale など |
 
-Ubuntu で旧版の `claude-code` が入っている場合は `brew list --cask` で確認し、切り替え時に旧 Cask を手動で外してください。
+両 OS で Cask 名は `claude-code@latest` に統一しています。
+Ubuntu で `brew list --cask` に `claude-code` がある場合は、初回のみ以下の順に切り替えます。
+既存 Cask の削除は自動化していません。
+
+```sh
+brew uninstall --cask claude-code
+ansible-playbook ubuntu.yml --tags apps
+```
+
 スマホからの操作には [Claude Code Remote Control](https://code.claude.com/docs/en/remote-control) や [Codex on mobile](https://developers.openai.com/codex/remote) を利用できます。
 [非公開ネットワーク用の tailscale-app](https://formulae.brew.sh/cask/tailscale-app) は macOS 専用です。WSL2 では [Windows 向けの手順](https://tailscale.com/docs/install/windows/wsl2) を参照してください。
 

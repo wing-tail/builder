@@ -18,10 +18,10 @@
     - (casks_common + casks) | length > 0
     - (cask_auth.user_input | default('') | length) == 0
 
-- name: Install optional applications
+- name: Install or upgrade optional applications
   community.general.homebrew_cask:
     name: "{{ item }}"
-    state: present
+    state: latest
     sudo_password: "{{ cask_auth.user_input | default(omit) }}"
   loop: "{{ casks_common + casks }}"
   no_log: "{{ workstation_target == 'mac' and not ansible_check_mode }}"

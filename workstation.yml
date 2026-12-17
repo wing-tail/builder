@@ -13,6 +13,10 @@
             (workstation_target == 'ubuntu' and ansible_facts['distribution'] == 'Ubuntu')
         fail_msg: "Selected {{ workstation_target }}.yml on {{ ansible_facts['distribution'] }}. Check the playbook name."
       tags: always
+    - name: Refresh Homebrew metadata before managing packages
+      community.general.homebrew:
+        update_homebrew: true
+      tags: [tools, apps]
   roles:
     - role: homebrew
       tags: tools
