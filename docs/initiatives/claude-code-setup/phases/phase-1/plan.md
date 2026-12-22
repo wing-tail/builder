@@ -16,7 +16,7 @@ statusline と spinnerVerbs を builder から設定できるようにする。
 
 | # | タスク | 状態 | 備考 |
 |---|--------|------|------|
-| 01 | statusline の修正と配置 | 未着手 | |
+| 01 | statusline の修正と配置 | 完了 | |
 | 02 | `settings.json` のマージ処理 | 未着手 | |
 | 03 | spinnerVerbs の起動時取り込み | 未着手 | |
 | 04 | 動作確認 | 未着手 | 必須 |

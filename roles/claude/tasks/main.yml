@@ -1,0 +1,11 @@
+- name: Ensure the Claude Code config directory exists
+  ansible.builtin.file:
+    path: "{{ claude_config_dir }}"
+    state: directory
+
+- name: Point Claude Code at the shared status line script
+  ansible.builtin.file:
+    src: "{{ role_path }}/files/statusline.sh"
+    dest: "{{ claude_config_dir }}/statusline.sh"
+    state: link
+    force: true
