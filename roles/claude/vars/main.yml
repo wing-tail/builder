@@ -1,0 +1,4 @@
+claude_settings_managed:
+  statusLine:
+    type: command
+    command: "{{ claude_config_dir }}/statusline.sh"
