@@ -9,14 +9,14 @@ Phase 1: claude タグの実装
 ## 直近の作業状態
 
 ### 完了済み（直近）
-- Phase 0 の全タスク（01 施策基盤の整備、02 動作確認、03 ドキュメントの作成・更新）
+- Phase 1 の 01 statusline の修正と配置、02 `settings.json` のマージ処理、03 spinnerVerbs の起動時取り込み
 
 ### 進行中
-- 01: statusline の修正と配置
+- なし
 
 ### 次のタスク
-- 02: `settings.json` のマージ処理
-- 03: spinnerVerbs の起動時取り込み
+- 04: 動作確認（このマシンの `~/.claude` への適用。事前にバックアップを取る）
+- 05: ドキュメントの作成・更新
 
 ## 主要な決定事項
 - 詳細は decisions.md を参照

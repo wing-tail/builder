@@ -18,7 +18,7 @@ statusline と spinnerVerbs を builder から設定できるようにする。
 |---|--------|------|------|
 | 01 | statusline の修正と配置 | 完了 | |
 | 02 | `settings.json` のマージ処理 | 完了 | |
-| 03 | spinnerVerbs の起動時取り込み | 未着手 | |
+| 03 | spinnerVerbs の起動時取り込み | 完了 | |
 | 04 | 動作確認 | 未着手 | 必須 |
 | 05 | ドキュメントの作成・更新 | 未着手 | 必須 |
 
