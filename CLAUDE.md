@@ -40,4 +40,4 @@ builder/
 
 ## 進行中施策
 
-- claude-code-setup: `docs/initiatives/claude-code-setup/`
+- なし

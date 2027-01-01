@@ -1,6 +1,0 @@
-# この一覧は、テスト基盤の導入より前からある指摘を記録したもの。新しい指摘は一覧に加えず、修正する。
-mac.yml name[play]
-ubuntu.yml name[play]
-roles/apps/tasks/main.yml var-naming[no-role-prefix]
-roles/vim/tasks/main.yml risky-file-permissions
-roles/zsh/tasks/main.yml risky-file-permissions
