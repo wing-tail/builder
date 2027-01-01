@@ -13,9 +13,9 @@
 
 ### サブタスク
 
-1. [ ] 変更対象のファイルをリポジトリ外へバックアップする
-2. [ ] このマシンに `--tags claude-rules` を適用し、実行前後の差分を確認する
-3. [ ] 読み込みを記録する検証用の hook を一時的に追加する
+1. [x] 変更対象のファイルをリポジトリ外へバックアップする
+2. [x] このマシンに `--tags claude-rules` を適用し、実行前後の差分を確認する
+3. [x] 読み込みを記録する検証用の hook を一時的に追加する
 4. [ ] 検証用ディレクトリで新しいセッションを起動し、以下を確認する（利用者の操作が必要）
    - 起動時に常時ルールが読み込まれる
    - 対象の拡張子のファイルを読むと、言語別ルールが読み込まれる
@@ -26,12 +26,33 @@
 
 ## 切り戻し手順
 
-（適用時に記載）
+バックアップは `~/.claude.builder-backup/20270102-phase2/`（適用前の `settings.json`、symlink とルール・hook の一覧）。
+
+```sh
+rm ~/.claude/rules/common ~/.claude/rule-references ~/.claude/hooks/reload-rules.sh
+jq 'del(.hooks.InstructionsLoaded)
+    | .hooks.SessionStart |= map(select(((.hooks // []) | any(.command | test("reload-rules"))) | not))' \
+  ~/.claude/settings.json > ~/.claude/settings.json.tmp && mv ~/.claude/settings.json.tmp ~/.claude/settings.json
+```
+
+- 1行目で消すのは symlink 3件だけで、リポジトリ内の実体は残る
+- 2行目は、再注入 hook と検証用の hook だけを `settings.json` から取り除く。他の設定は変えない
+- 適用前の `settings.json` を丸ごと戻す方法もあるが、適用後に Claude Code や他のツールが書き込んだ変更も失われる
 
 ## 作業ログ
 
 ### 2027-01-02
 - タスク着手（タスク 05 は判断待ちの項目があるため、先に着手した）
+- 適用前の `settings.json` と、symlink・ルール・hook の一覧をバックアップ
+- このマシンに `--tags claude-rules` を適用
+  - 1回目: symlink 3件（ルール、参照ドキュメント、再注入スクリプト）と、再注入 hook 1件の追加
+  - 2回目: 変更なし
+  - `settings.json` の差分は hook 1件の追加だけ。他のキー、キー順、権限は適用前と一致
+  - 既存のユーザールール（`~/.claude/rules/` 直下）はそのまま
+- 配置先のパス経由で再注入スクリプトを実行: 指示と18件の一覧を出力（約 1,200 文字）
+- 読み込みを記録する検証用の hook（`InstructionsLoaded`）を `settings.json` に一時的に追加。記録先はバックアップと同じディレクトリ
+- 検証用の hook を追加した状態でも、両タグの再実行は変更なし
+- 検証用ディレクトリ `~/claude-rules-check/`（Python と Go の小さなファイルだけ）を作成
 
 ## 結果
 
