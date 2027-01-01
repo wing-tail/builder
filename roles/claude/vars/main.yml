@@ -1,0 +1,20 @@
+claude_config_path: "{{ claude_config_dir | expanduser }}"
+
+claude_settings_managed:
+  statusLine:
+    type: command
+    command: "{{ claude_config_dir }}/statusline.sh"
+  hooks:
+    SessionStart:
+      - matcher: startup
+        hooks:
+          - type: command
+            command: "bash {{ claude_config_dir }}/hooks/sync-spinner-verbs.sh"
+
+claude_rules_settings_managed:
+  hooks:
+    SessionStart:
+      - matcher: compact|clear
+        hooks:
+          - type: command
+            command: "bash {{ claude_config_dir }}/hooks/reload-rules.sh"

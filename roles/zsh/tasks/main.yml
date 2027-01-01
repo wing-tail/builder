@@ -2,8 +2,10 @@
   ansible.builtin.file:
     path: "{{ ansible_facts['user_dir'] }}/workspace/colima"
     state: directory
+    mode: "0755"
 
-- name: Manage interactive zsh settings
+# 利用者が絞っている権限を緩めないよう、mode を指定しない
+- name: Manage interactive zsh settings  # noqa: risky-file-permissions
   ansible.builtin.blockinfile:
     path: "{{ ansible_facts['user_dir'] }}/.zshrc"
     create: true

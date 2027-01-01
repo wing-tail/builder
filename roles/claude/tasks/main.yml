@@ -1,0 +1,7 @@
+- name: Set up Claude Code settings
+  ansible.builtin.import_tasks: settings.yml
+  tags: claude
+
+- name: Set up Claude Code rules
+  ansible.builtin.import_tasks: rules.yml
+  tags: claude-rules
