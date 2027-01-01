@@ -13,11 +13,11 @@
 
 ### サブタスク
 
-1. [ ] テスト用のイメージ定義と、実行の入口を作る
+1. [x] テスト用のイメージ定義と、実行の入口を作る
    - 成果物: `tests/Dockerfile`、`compose.yaml`、`tests/run.sh`、`.dockerignore`
-2. [ ] 構文チェック、`ansible-lint`、`shellcheck` を実行の入口に組み込む
-3. [ ] 指摘を確認し、この施策で追加したコードの指摘を解消する。既存コードの指摘は報告する
-4. [ ] `ansible-lint` と `shellcheck` を導入パッケージに加える
+2. [x] 構文チェック、`ansible-lint`、`shellcheck` を実行の入口に組み込む
+3. [x] 指摘を確認し、この施策で追加したコードの指摘を解消する。既存コードの指摘は報告する
+4. [x] `ansible-lint` と `shellcheck` を導入パッケージに加える
    - 成果物: `vars/common.yml`
 
 ### 設計メモ
@@ -29,7 +29,21 @@
 
 ### 2027-01-02
 - タスク着手
+- テスト用のイメージを定義した。Ubuntu 24.04 を基に、Ansible、`ansible-lint`、`shellcheck`、pytest、jq、git を入れ、リポジトリを複製して一般ユーザーで実行する
+- 実行の入口は `docker compose run --rm --build test`。構文チェック、`ansible-lint`、`shellcheck` の順に実行し、1つでも失敗すれば止まる
+- イメージには、利用者が持ち込んだ台詞ファイルと施策ドキュメントを含めない
+- `ansible-lint` は、実行時にコレクションを取得しないよう、オフラインで実行する
+- 指摘の確認
+  - `shellcheck`: 指摘なし
+  - 構文チェック: 両 OS の playbook とも通過
+  - `ansible-lint`: 11 件
+    - この施策で追加したコード 3 件（権限の未指定）: 既存のファイルやディレクトリの権限を変えないための意図した書き方なので、理由を添えて個別に除外した
+    - 既存コード 8 件: play の名前なし 2 件、role 内の変数名の接頭辞 1 件、権限の未指定 5 件。修正はせず、`.ansible-lint-ignore` に記録した
+- `ansible-lint` と `shellcheck` を `vars/common.yml` の導入パッケージに加えた。このマシンへの導入は行っていない（`--tags tools` の実行が必要で、管理対象のパッケージ全体の更新を伴うため）
 
 ## 結果
 
-（タスク完了時に記載）
+- **状態:** 完了
+- **成果物:** `tests/Dockerfile`、`compose.yaml`、`tests/run.sh`、`.dockerignore`、`.ansible-lint-ignore`、`vars/common.yml`
+- **所要時間:** 30分
+- **備考:** 既存コードの指摘 8 件の修正コストは小さい（play の名前は各1行、変数名は1ファイル内の3か所、権限は方針を決めれば各1行）。修正するかは利用者の判断を仰ぐ

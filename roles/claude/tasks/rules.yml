@@ -1,4 +1,5 @@
-- name: Ensure the Claude Code rule directories exist
+# 既存のファイルやディレクトリの権限を変えないよう、mode を指定しない
+- name: Ensure the Claude Code rule directories exist  # noqa: risky-file-permissions
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory

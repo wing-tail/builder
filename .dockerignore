@@ -1,0 +1,6 @@
+.git
+.tmp
+.DS_Store
+docs/initiatives
+roles/claude/files/spinner-verbs/*
+!roles/claude/files/spinner-verbs/.gitkeep

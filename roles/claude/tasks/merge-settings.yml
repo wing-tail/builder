@@ -4,7 +4,8 @@
   register: claude_settings_raw
   failed_when: false
 
-- name: Merge builder-managed keys into the Claude Code settings
+# 既存のファイルやディレクトリの権限を変えないよう、mode を指定しない
+- name: Merge builder-managed keys into the Claude Code settings  # noqa: risky-file-permissions
   ansible.builtin.copy:
     content: "{{ claude_settings_merged | to_nice_json(indent=2, sort_keys=false, ensure_ascii=false) }}\n"
     dest: "{{ claude_config_path }}/settings.json"
