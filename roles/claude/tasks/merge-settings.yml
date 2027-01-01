@@ -11,4 +11,4 @@
   when: claude_settings_merged != claude_settings_current
   vars:
     claude_settings_current: "{{ claude_settings_raw.content | default('e30=') | b64decode | from_json }}"
-    claude_settings_merged: "{{ claude_settings_current | combine(claude_settings_fragment, recursive=true, list_merge='append_rp') }}"
+    claude_settings_merged: "{{ claude_settings_current | merge_claude_settings(claude_settings_fragment) }}"

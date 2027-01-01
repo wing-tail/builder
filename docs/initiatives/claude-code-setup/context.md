@@ -9,16 +9,15 @@ Phase 2: claude-rules タグの実装
 ## 直近の作業状態
 
 ### 完了済み（直近）
-- Phase 1 の全タスク（statusline、`settings.json` のマージ、spinnerVerbs の起動時取り込み、動作確認、ドキュメント更新）
-- このマシンの `~/.claude` に `--tags claude` を適用済み（バックアップと切り戻し手順は phases/phase-1/tasks/04-verification.md）
+- Phase 2 の 01 role の再編、02 既存ルールの取り込み、03 新設ルールと雛形、04 配置と再注入 hook
+- このマシンの `~/.claude` には `claude` タグだけを適用済み。`claude-rules` は未適用
 
 ### 進行中
-- 01: role の再編
+- なし
 
 ### 次のタスク
-- 02: 既存ルールの取り込み
-- 03: 新設ルールと雛形
-- 04: 配置と再注入 hook
+- 05: builder 自身への適用（テスト基盤・コンテナ構成を導入するかの判断が必要）
+- 06: 動作確認（このマシンへの適用と、compact・clear の操作が必要）
 
 ## 主要な決定事項
 - 詳細は decisions.md を参照

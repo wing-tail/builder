@@ -10,3 +10,11 @@ claude_settings_managed:
         hooks:
           - type: command
             command: "bash {{ claude_config_dir }}/hooks/sync-spinner-verbs.sh"
+
+claude_rules_settings_managed:
+  hooks:
+    SessionStart:
+      - matcher: compact|clear
+        hooks:
+          - type: command
+            command: "bash {{ claude_config_dir }}/hooks/reload-rules.sh"
