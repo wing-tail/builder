@@ -1,5 +1,4 @@
 #!/bin/bash
-# 台詞ディレクトリの *.txt（1行1台詞）を settings.json の spinnerVerbs に取り込む。
 # SessionStart hook の標準出力はコンテキストに入るため、何も出力しない。
 # 前提が欠ける場合も起動を妨げないよう、常に正常終了する。
 
