@@ -19,6 +19,7 @@ builder/
 │   └── initiatives/              # 施策管理
 ├── inventory/                    # Ansible インベントリ
 ├── roles/                        # セットアップのブロック（タグ単位）
+├── tests/                        # 静的検査と自動テスト（コンテナ上で実行）
 ├── vars/                         # OS 別のパッケージ定義
 ├── mac.yml / ubuntu.yml          # OS 別の入口
 ├── workstation.yml               # 両 OS 共通の内部処理
