@@ -12,7 +12,10 @@ builder プロジェクトの Claude Code 開発ガイド
 
 ```
 builder/
+├── .claude/
+│   └── rules/                    # プロジェクト固有のルール（自動読み込み）
 ├── docs/
+│   ├── development.md            # 開発ルール
 │   └── initiatives/              # 施策管理
 ├── inventory/                    # Ansible インベントリ
 ├── roles/                        # セットアップのブロック（タグ単位）
@@ -29,6 +32,7 @@ builder/
 
 **開発作業を行う場合、以下のファイルを読み込むこと:**
 
+- `docs/development.md` - プロジェクト固有の開発ルール
 - `README.md` - 利用手順とブロック（タグ）の構成
 
 ---
