@@ -2,7 +2,7 @@
   ansible.builtin.pause:
     prompt: "macOS sudo password for Homebrew Casks"
     echo: false
-  register: cask_auth
+  register: apps_cask_auth
   no_log: true
   when:
     - workstation_target == 'mac'
@@ -16,12 +16,12 @@
     - workstation_target == 'mac'
     - not ansible_check_mode
     - (casks_common + casks) | length > 0
-    - (cask_auth.user_input | default('') | length) == 0
+    - (apps_cask_auth.user_input | default('') | length) == 0
 
 - name: Install or upgrade optional applications
   community.general.homebrew_cask:
     name: "{{ item }}"
     state: latest
-    sudo_password: "{{ cask_auth.user_input | default(omit) }}"
+    sudo_password: "{{ apps_cask_auth.user_input | default(omit) }}"
   loop: "{{ casks_common + casks }}"
   no_log: "{{ workstation_target == 'mac' and not ansible_check_mode }}"

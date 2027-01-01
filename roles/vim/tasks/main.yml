@@ -1,4 +1,5 @@
-- name: Create color directory
+# 既存のファイルやディレクトリの権限を変えないよう、mode を指定しない
+- name: Create color directory  # noqa: risky-file-permissions
   ansible.builtin.file:
     path: ~/.vim/colors
     state: directory
@@ -7,6 +8,7 @@
   ansible.builtin.get_url:
     url: https://raw.githubusercontent.com/Haron-Prime/Antares/HEAD/colors/antares.vim
     dest: ~/.vim/colors/antares.vim
+    mode: "0644"
 
 - name: Point Vim at the shared settings
   ansible.builtin.file:
@@ -18,4 +20,5 @@
   ansible.builtin.copy:
     content: "runtime! setting/vimrc\n"
     dest: ~/.vimrc
+    mode: "0644"
     backup: false
