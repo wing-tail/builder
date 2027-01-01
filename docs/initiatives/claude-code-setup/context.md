@@ -4,7 +4,7 @@
 進行中
 
 ## 現在のフェーズ
-Phase 2: claude-rules タグの実装（完了。Phase 3 は計画の承認待ち）
+Phase 3: テスト基盤の導入、README 更新、通し検証
 
 ## 直近の作業状態
 
@@ -13,10 +13,12 @@ Phase 2: claude-rules タグの実装（完了。Phase 3 は計画の承認待�
 - このマシンには `claude` タグの分だけが適用されている。`claude-rules` は動作確認の後に取り外した
 
 ### 進行中
-- なし
+- 01: テストの枠組みと静的検査
 
 ### 次のタスク
-- Phase 3（テスト基盤の導入、README の更新、通し検証）のフェーズ計画を作成し、承認を得る
+- 02: ロジックの単体テスト
+- 03: role の結合テスト
+- 04: README の更新
 
 ## 主要な決定事項
 - 詳細は decisions.md を参照
@@ -26,7 +28,7 @@ Phase 2: claude-rules タグの実装（完了。Phase 3 は計画の承認待�
 ## 参照すべきファイル
 - overview.md - 全体方針
 - decisions.md - 決定詳細
-- phases/phase-2/plan.md - 現フェーズの計画
+- phases/phase-3/plan.md - 現フェーズの計画
 
 ## 備考
 - 作業ブランチ: `feat/claude-code-setup`
