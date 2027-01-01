@@ -1,8 +1,8 @@
-# 既存のファイルやディレクトリの権限を変えないよう、mode を指定しない
-- name: Create color directory  # noqa: risky-file-permissions
+- name: Create color directory
   ansible.builtin.file:
     path: ~/.vim/colors
     state: directory
+    mode: "0755"
 
 - name: Install Antares
   ansible.builtin.get_url:
