@@ -1,12 +1,10 @@
 brew_common:
   - ansible
-  - ansible-lint
   - deno
   - git
   - gh
   - pre-commit
   - ripgrep
-  - shellcheck
   - tig
   - tree
   - vim

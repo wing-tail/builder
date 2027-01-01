@@ -61,7 +61,7 @@ ansible-playbook ubuntu.yml
 
 | 対象 | 内容 |
 |---|---|
-| 共通 | Git、gh、Vim、Deno、AWS CLI、Go、Rust、uv、fnm、jq、ansible-lint、shellcheck など |
+| 共通 | Git、gh、Vim、Deno、AWS CLI、Go、Rust、uv、fnm、jq など |
 | Mac | Docker CLI、Compose、Colima、Lima guest agents、zsh-completions |
 | Ubuntu | HashiCorp tap、Terraform、Docker Engine、Docker CLI、Compose、Buildx |
 | 共通の apps | `claude-code@latest`、`codex` |
