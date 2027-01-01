@@ -2,6 +2,9 @@
 # SessionStart hook の標準出力はコンテキストに入るため、何も出力しない。
 # 前提が欠ける場合も起動を妨げないよう、常に正常終了する。
 
+# ファイルの連結順がロケールで変わると、起動のたびに台詞の並びが書き換わる。
+export LC_ALL=C
+
 CONFIG_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 VERBS_DIR="$CONFIG_DIR/spinner-verbs"
 SETTINGS="$CONFIG_DIR/settings.json"
