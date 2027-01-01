@@ -8,8 +8,12 @@ REFERENCES_DIR="$CONFIG_DIR/rule-references"
 
 [ -d "$RULES_DIR" ] || exit 0
 
+# 本文の区切り線や本文中の記述を誤認しないよう、先頭の frontmatter だけを見る
 is_conditional() {
-    head -20 "$1" 2>/dev/null | sed -n '/^---$/,/^---$/p' | grep -q '^paths:'
+    awk 'NR == 1 { if ($0 != "---") exit; next }
+         $0 == "---" { exit }
+         /^paths:/ { found = 1; exit }
+         END { exit !found }' "$1" 2>/dev/null
 }
 
 display_path() {

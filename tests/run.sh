@@ -17,5 +17,8 @@ ansible-lint --offline
 step "shellcheck"
 shellcheck roles/claude/files/*.sh tests/*.sh
 
+step "pytest"
+pytest
+
 echo ""
 echo "All checks passed."

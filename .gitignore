@@ -4,3 +4,6 @@
 *.retry
 roles/claude/files/spinner-verbs/*
 !roles/claude/files/spinner-verbs/.gitkeep
+.coverage
+.pytest_cache/
+__pycache__/

@@ -13,6 +13,7 @@ ENV PATH=/opt/test/bin:$PATH
 
 RUN useradd --create-home tester
 WORKDIR /workspace
+RUN chown tester /workspace
 COPY --chown=tester . .
 USER tester
 
