@@ -20,6 +20,10 @@
 - 質問への回答のみ（ファイル操作なし）
 - 情報収集のためのRead, Grep, Glob, WebSearchツール使用
 
+**【同時に確認すること】**
+
+- `~/.claude/rules/common/project-documents.md` に従い、プロジェクト文書（`CLAUDE.md`、`docs/development.md`、`docs/initiatives/`）の有無を確認する
+
 ---
 
 ## compact/clear直後の動作
