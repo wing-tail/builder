@@ -1,0 +1,14 @@
+- name: Read the current Claude Code settings
+  ansible.builtin.slurp:
+    src: "{{ claude_config_path }}/settings.json"
+  register: claude_settings_raw
+  failed_when: false
+
+- name: Merge builder-managed keys into the Claude Code settings
+  ansible.builtin.copy:
+    content: "{{ claude_settings_merged | to_nice_json(indent=2, sort_keys=false, ensure_ascii=false) }}\n"
+    dest: "{{ claude_config_path }}/settings.json"
+  when: claude_settings_merged != claude_settings_current
+  vars:
+    claude_settings_current: "{{ claude_settings_raw.content | default('e30=') | b64decode | from_json }}"
+    claude_settings_merged: "{{ claude_settings_current | combine(claude_settings_fragment, recursive=true, list_merge='append_rp') }}"

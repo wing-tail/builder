@@ -1,0 +1,32 @@
+- name: Ensure the Claude Code config directories exist
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+  loop:
+    - "{{ claude_config_path }}"
+    - "{{ claude_config_path }}/hooks"
+
+- name: Point Claude Code at the shared status line script
+  ansible.builtin.file:
+    src: "{{ role_path }}/files/statusline.sh"
+    dest: "{{ claude_config_path }}/statusline.sh"
+    state: link
+    force: true
+
+- name: Point Claude Code at the spinner verb sync hook
+  ansible.builtin.file:
+    src: "{{ role_path }}/files/sync-spinner-verbs.sh"
+    dest: "{{ claude_config_path }}/hooks/sync-spinner-verbs.sh"
+    state: link
+    force: true
+
+- name: Point Claude Code at the spinner verb directory
+  ansible.builtin.file:
+    src: "{{ role_path }}/files/spinner-verbs"
+    dest: "{{ claude_config_path }}/spinner-verbs"
+    state: link
+
+- name: Apply builder-managed settings
+  ansible.builtin.import_tasks: merge-settings.yml
+  vars:
+    claude_settings_fragment: "{{ claude_settings_managed }}"

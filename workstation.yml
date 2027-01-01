@@ -28,7 +28,6 @@
     - role: vim
       tags: vim
     - role: claude
-      tags: claude
     - role: zsh
       when: workstation_target == 'mac'
       tags: zsh
