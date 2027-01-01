@@ -97,8 +97,11 @@ it('APIエラー(500): エラーをスローする', async () => {
     .get('/users/1')
     .reply(500);
 
-  // When & Then
-  await expect(client.getUser('1')).rejects.toThrow();
+  // When
+  const result = client.getUser('1');
+
+  // Then
+  await expect(result).rejects.toThrow();
 });
 ```
 
@@ -122,8 +125,11 @@ it('タイムアウト: エラーをスローする', async () => {
   // Given
   const service = new SlowService();
 
-  // When & Then
-  await expect(service.slowOperation()).rejects.toThrow('Timeout');
+  // When
+  const result = service.slowOperation();
+
+  // Then
+  await expect(result).rejects.toThrow('Timeout');
 });
 ```
 

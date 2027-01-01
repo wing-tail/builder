@@ -104,7 +104,7 @@ class TestCalculateMetrics:
 ### 基本パターン
 
 ```python
-from unittest.mock import patch, MagicMock
+from unittest.mock import mock_open, patch
 
 class TestFileProcessor:
     def test_ファイル読み込み_成功(self):
